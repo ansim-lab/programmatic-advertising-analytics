@@ -6,7 +6,7 @@ An end-to-end analytics project combining large-scale data engineering, dimensio
 
 **Technologies:** Python · DuckDB SQL · Pandas · NumPy · PyArrow · Parquet · Jupyter · Streamlit · Plotly
 
-**Interactive dashboard:** Public application link pending deployment.
+**Interactive dashboard:** Developed and validated locally. Explore the dashboard screenshots and reproducible implementation below.
 
 ![Executive Overview](images/01_Executive_Overview.png)
 
@@ -17,8 +17,7 @@ An end-to-end analytics project combining large-scale data engineering, dimensio
 | Analytical tables | 15 |
 | Interactive dashboard pages | 7 |
 | Historical optimization scenarios | 144 |
-
-> Draft: recorded figures and screenshots are subject to reconciliation with the final pipeline execution. Public deployment and reporting datamart publication review are pending.
+| Counted validation checks passed | 1,242/1,242 |
 
 ## 1. Business Objectives
 
@@ -77,10 +76,12 @@ flowchart TD
     D --> E["04 — Business Performance Analysis — Insights & recommendations"]
     D --> F["05 — Reporting Datamart — 9 reporting tables"]
     F --> G["06 — Dashboard Development — 7 interactive pages"]
+
     classDef source fill:#e2e8f0,stroke:#64748b,color:#334155
     classDef process fill:#dbeafe,stroke:#3975b5,color:#1e40af
     classDef analysis fill:#f3e8ff,stroke:#8063b5,color:#6b21a8
     classDef reporting fill:#dcfce7,stroke:#25846c,color:#166534
+
     class A source
     class B,C process
     class D,E analysis
@@ -117,17 +118,17 @@ SQL window functions, grouping sets and conditional aggregations support perform
 
 ## 7. Data Transformation & Storage Optimization
 
-| Data layer | Files | Recorded storage | Transformation |
+| Data layer | Files | Approximate recorded storage | Transformation |
 |---|---:|---:|---|
-| Raw source data (uncompressed) | 31 | 20.1212 GiB | Original event logs and reference files |
-| Processed data | 7 | 5.5521 GiB | Chunked ingestion and Parquet conversion |
-| Standardized data | 10 | 3.1292 GiB | Deduplication, attribute recovery and standardization |
-| Analytical model | 15 | 3.1982 GiB | Dimensional modeling and analytical enrichment |
-| Reporting datamart | 9 | 121.50 MiB | Reporting aggregation and compression |
+| Raw source data (uncompressed) | 31 | 20.12 GiB | Original event logs and reference files |
+| Processed data | 7 | 5.55 GiB | Chunked ingestion and Parquet conversion |
+| Standardized data | 10 | 3.13 GiB | Deduplication, attribute recovery and standardization |
+| Analytical model | 15 | 3.20 GiB | Dimensional modeling and analytical enrichment |
+| Reporting datamart | 9 | 121.5 MiB | Reporting aggregation and compression |
 
-Through large-scale data processing, compression, evidence-based data standardization, dimensional modeling and reporting aggregation, the project transforms 20.12 GiB of original uncompressed source data into a compact 121.50 MiB reporting datamart, achieving a **99.41% reduction in storage footprint**.
+Through large-scale data processing, compression, evidence-based data standardization, dimensional modeling and reporting aggregation, the project transforms 20.12 GiB of original uncompressed source data into a compact reporting datamart of approximately 121.5 MiB, achieving a **99.41% reduction in storage footprint**.
 
-The reporting datamart is approximately 169.6 times smaller than the original uncompressed source data, enabling efficient interactive business intelligence without loading the original event datasets.
+The reporting datamart occupies approximately 1/170 of the original uncompressed source data footprint, enabling efficient interactive business intelligence without loading the original event datasets.
 
 The analytical model retains detailed event-level analytical capabilities, while the reporting datamart provides a specialized, dashboard-ready representation of business metrics and optimization scenarios.
 
@@ -141,33 +142,44 @@ The workflow supports independent notebook execution with appropriate upstream i
 
 The complete analytical pipeline was successfully executed using Python 3.12.5, from original compressed source files to the interactive Streamlit application.
 
-| Pipeline stage | Execution time (minutes) |
-|---|---:|
-| Data Preprocessing and Load | 28.52 |
-| Data Quality and Standardization | 86.78 |
-| Data Modeling | 5.60 |
-| Business Performance Analysis | 1.38 |
-| Reporting Datamart | 5.49 |
-| Dashboard Development | 0.45 |
-| **Total pipeline execution** | **128.23** |
+**Final full-pipeline execution: December 14, 2026**
 
-The complete workflow was executed in approximately 2 hours and 8 minutes, demonstrating end-to-end reproducibility across all six implementation stages.
+| Pipeline stage | Execution time (minutes) | Counted validation checks passed |
+|---|---:|---:|
+| Data Preprocessing and Load | 22.40 | PASS |
+| Data Quality and Standardization | 87.14 | 233/233 |
+| Data Modeling | 6.04 | 437/437 |
+| Business Performance Analysis | 1.43 | 246/246 |
+| Reporting Datamart | 6.13 | 140/140 |
+| Dashboard Development | 0.50 | 186/186 |
+| **Total pipeline execution** | **123.64** | **1,242/1,242** |
 
-## 9. Getting Started — Two Ways to Use the Project
+The complete workflow was executed in approximately 2 hours and 4 minutes, with all six implementation stages completed successfully.
 
-| | Explore the Dashboard | Reproduce the Pipeline |
-|---|---|---|
-| Intended audience | Business stakeholders, recruiters, analysts | Data analysts, data engineers, technical reviewers |
-| Purpose | Explore business insights and optimization scenarios | Review and reproduce the complete technical implementation |
-| Original dataset required | No | Yes |
-| Full pipeline execution required | No | Yes |
-| Main deliverable | Interactive Streamlit dashboard | Complete analytical workflow |
+All 1,242 counted validation checks passed. Notebook 01 also passed its overall validation stages, although individual check counts were not included in the final orchestration summary.
 
-### Option A — Explore the dashboard
+See the [pipeline execution summary](docs/00_Run_Pipeline_README.md) for validation counting methodology. Runtime is environment-dependent.
 
-The public Streamlit application link will be added after deployment. Visitors will be able to explore the interactive dashboard without downloading datasets or installing software.
+## 9. Getting Started — Three Ways to Explore the Project
 
-For local execution, the reporting datamart must first be generated through the analytical pipeline, as described in Option B. Once the reporting datamart and dashboard application are available, run the following commands from the project root using Python 3.12.5:
+| | Explore Screenshots | Run the Dashboard Locally | Reproduce the Pipeline |
+|---|---|---|---|
+| Intended audience | Recruiters and business stakeholders | Analysts and technical reviewers | Analysts and data engineers |
+| Installation required | No | Yes | Yes |
+| Required data | None | Generated reporting datamart | Original source dataset |
+| Main deliverable | Dashboard previews | Interactive Streamlit dashboard | Complete analytical workflow |
+
+### Option A — Explore the dashboard screenshots
+
+Review the seven dashboard pages and optimization simulator screenshots in [Section 2](#2-interactive-dashboard).
+
+No installation or dataset download is required. A publicly hosted interactive application is not currently available.
+
+### Option B — Run the interactive dashboard locally
+
+Generate the reporting datamart and validation manifest using the analytical pipeline described in Option C.
+
+Once these files are available, run the following commands from the project root using Python 3.12.5:
 
 ```bash
 pip install -r requirements.txt
@@ -175,16 +187,18 @@ cd dashboard
 python -m streamlit run app.py
 ```
 
-### Option B — Reproduce the complete analytical pipeline
+The full pipeline does not need to be rerun for each dashboard launch.
+
+### Option C — Reproduce the complete analytical pipeline
 
 1. Install Python 3.12.5 and the project dependencies using `pip install -r requirements.txt`.
-2. Obtain the original iPinYou Season 2 dataset.
+2. Obtain the original iPinYou Season 2 dataset from the original provider.
 3. Place the source files in `archive/ipinyou.contest.dataset/training2nd/`.
 4. Open [00_Run_Pipeline.ipynb](notebooks/00_Run_Pipeline.ipynb) in Jupyter.
 5. Select the `full` execution mode.
 6. Restart the kernel and run all cells.
 
-Standalone installation and hosted deployment verification are pending.
+The complete pipeline and dashboard were validated locally. Clean-environment installation and hosted deployment have not been independently verified.
 
 ## 10. Repository Structure and Documentation
 
@@ -202,13 +216,13 @@ programmatic-advertising-analytics/
 | Directory | Purpose |
 |---|---|
 | `dashboard/` | Streamlit application and shared components |
-| `docs/` | Detailed technical documentation and development standards |
+| `docs/` | Detailed technical documentation |
 | `images/` | Dashboard screenshots and branding logo |
 | `notebooks/` | Seven reproducible implementation notebooks |
 
 Raw source data, intermediate datasets, the reporting datamart, temporary files, local credentials and previous project versions are excluded from the public repository.
 
-The reporting datamart is generated locally through the reproducible analytical pipeline and is intended to be hosted in private cloud storage for public dashboard deployment.
+The reporting datamart is generated locally through the reproducible analytical pipeline and is not distributed with the repository.
 
 ### Stage documentation
 
@@ -219,13 +233,6 @@ The reporting datamart is generated locally through the reproducible analytical 
 - [04 Business Performance Analysis](docs/04_Business_Performance_Analysis_README.md)
 - [05 Reporting Datamart](docs/05_Reporting_Datamart_README.md)
 - [06 Dashboard Development](docs/06_Dashboard_Development_README.md)
-
-### Project standards
-
-- [Development Standards](docs/DEVELOPMENT_STANDARDS.md)
-- [Business Analysis Standards](docs/BUSINESS_ANALYSIS_STANDARDS.md)
-- [KPI Dictionary](docs/KPI_DICTIONARY.md)
-- [Reporting Datamart Development Rules](docs/REPORTING_DATAMART_DEVELOPMENT_RULES.md)
 
 ## 11. Data Source and Attribution
 
