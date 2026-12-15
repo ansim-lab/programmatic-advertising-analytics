@@ -1,0 +1,36 @@
+# Original source data
+/archive/
+
+# Intermediate analytical datasets
+/processed_data/
+/standardized_data/
+/analytical_model/
+
+# Private reporting datasets
+/reporting_datamart/
+
+# Temporary DuckDB files
+/duckdb_temp/
+*.duckdb
+*.duckdb.wal
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Python cache and virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local configuration and credentials
+.env
+.streamlit/secrets.toml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files and logs
+*.tmp
+*.log
