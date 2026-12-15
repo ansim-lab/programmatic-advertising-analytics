@@ -1,0 +1,17 @@
+# Data processing and analytics
+duckdb==2.0.0
+pandas==2.2.2
+numpy==1.26.4
+pyarrow==17.0.0
+ua-parser==1.0.2
+
+# Interactive visualization and dashboard
+plotly==7.1.0
+streamlit==1.68.0
+
+# Notebook environment and pipeline execution
+jupyter==1.0.0
+ipykernel==6.29.4
+ipython==8.23.0
+nbformat==5.10.4
+nbclient==0.10.0
