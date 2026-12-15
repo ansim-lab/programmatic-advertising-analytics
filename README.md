@@ -40,6 +40,9 @@ Help demand-side platform (DSP) stakeholders improve bidding and media cost effi
 | Targeting Performance | Explore temporal, geographic, technology and audience performance | [View](images/05_Targeting_Performance.png) |
 | Reach & Frequency | Evaluate distinct cookie reach, frequency and exposure efficiency | [View](images/06_Reach_Frequency.png) |
 | Optimization Simulator | Explore historical cost and outcome trade-offs | [View](images/07_Optimization_Simulator.png) |
+| ↳ Bid Price Optimization | Evaluate historical bid reduction scenarios | [View](images/07a_Bid_Price_Optimization.png) |
+| ↳ Ad Exposure Optimization | Evaluate frequency caps and outcome retention | [View](images/07b_Ad_Exposure_Optimization.png) |
+| ↳ Inventory Optimization | Evaluate selective domain and creative exclusions | [View](images/07c_Inventory_Optimization.png) |
 
 The application supports interactive filtering, advertiser comparisons, dynamic KPI calculations and historical scenario evaluation. Exact reach and optimization scenarios use the full observation period and All-or-one advertiser selection.
 
