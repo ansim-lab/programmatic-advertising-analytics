@@ -46,8 +46,6 @@ Help demand-side platform (DSP) stakeholders improve bidding and media cost effi
 
 The application supports interactive filtering, advertiser comparisons, dynamic KPI calculations and historical scenario evaluation. Exact reach and optimization scenarios use the full observation period and All-or-one advertiser selection.
 
-**Optimization simulator:** [Bid Price Optimization](images/07a_Bid_Price_Optimization.png) · [Ad Exposure Optimization](images/07b_Ad_Exposure_Optimization.png) · [Inventory Optimization](images/07c_Inventory_Optimization.png)
-
 ## 3. Key Business Findings
 
 | Historical optimization opportunity | Potential media cost reduction | Outcome retention |
@@ -251,10 +249,11 @@ The repository provides the analytical implementation, documentation and reprodu
 
 The project is intended for educational and professional portfolio purposes and is not affiliated with or endorsed by iPinYou.
 
-**Original dataset sources:**
+**Dataset sources and documentation:**
 
-- [iPinYou Competition — Dataset Release](http://contest.ipinyou.com/data-release.html)
-- [Computational Advertising Research Data](http://data.computational-advertising.org/)
+- [Official iPinYou Dataset Website](https://contest.ipinyou.com/)
+- [Alternative Dataset Download — Kaggle](https://www.kaggle.com/datasets/lastsummer/ipinyou)
+- [Original Dataset Documentation](https://contest.ipinyou.com/ipinyou-dataset.pdf)
 
 ## 12. Analytical Limitations
 
