@@ -4,11 +4,11 @@
 
 An end-to-end analytics project combining large-scale data engineering, dimensional modeling, business performance analysis and interactive decision support to identify opportunities for improving bidding efficiency, media cost effectiveness and advertising outcomes.
 
-**Technologies:** Python · DuckDB SQL · Pandas · NumPy · PyArrow · Parquet · Jupyter · Streamlit · Plotly
+**Technologies:** Python · DuckDB SQL · Pandas · NumPy · PyArrow · Parquet · Jupyter · Streamlit · Plotly · HTML · CSS · JavaScript · Playwright
 
-**Interactive dashboard:** Developed and validated locally. Explore the dashboard screenshots and reproducible implementation below.
+**Interactive dashboards:** Seven analytical pages delivered through a standalone browser application and a separate Streamlit implementation. Explore the [web dashboard instructions](web_dashboard/README.md), screenshots and reproducible workflow below. A hosted dashboard link will be added after deployment and a functionality check.
 
-![Executive Overview](images/01_Executive_Overview.png)
+![HTML dashboard — Executive Overview](images/web_dashboard/01_Executive_Overview.png)
 
 | Project scale | Recorded results |
 |---|---:|
@@ -17,7 +17,10 @@ An end-to-end analytics project combining large-scale data engineering, dimensio
 | Analytical tables | 15 |
 | Interactive dashboard pages | 7 |
 | Historical optimization scenarios | 144 |
-| Counted validation checks passed | 1,242/1,242 |
+| Final pipeline validation (counted checks) | 1,360/1,360 |
+| Final end-to-end execution | 122.46 min |
+| Independent web dashboard validation | 74/74 |
+| Standalone web dashboard build | 26.04 MiB |
 
 ## 1. Business Objectives
 
@@ -31,20 +34,20 @@ Help demand-side platform (DSP) stakeholders improve bidding and media cost effi
 
 ## 2. Interactive Dashboard
 
-| Page | Business purpose | Screenshot |
-|---|---|---|
-| Executive Overview | Monitor overall advertising KPIs, trends and advertiser performance | [View](images/01_Executive_Overview.png) |
-| Bidding Efficiency | Evaluate auction participation, win rates and bid pricing | [View](images/02_Bidding_Efficiency.png) |
-| Media Cost Efficiency | Compare media prices and engagement and acquisition costs | [View](images/03_Media_Cost_Efficiency.png) |
-| Inventory & Commercial | Assess domains, placements, creatives and advertiser performance | [View](images/04_Inventory_Commercial.png) |
-| Targeting Performance | Explore temporal, geographic, technology and audience performance | [View](images/05_Targeting_Performance.png) |
-| Reach & Frequency | Evaluate distinct cookie reach, frequency and exposure efficiency | [View](images/06_Reach_Frequency.png) |
-| Optimization Simulator | Explore historical cost and outcome trade-offs | [View](images/07_Optimization_Simulator.png) |
-| ↳ Bid Price Optimization | Evaluate historical bid reduction scenarios | [View](images/07a_Bid_Price_Optimization.png) |
-| ↳ Ad Exposure Optimization | Evaluate frequency caps and outcome retention | [View](images/07b_Ad_Exposure_Optimization.png) |
-| ↳ Inventory Optimization | Evaluate selective domain and creative exclusions | [View](images/07c_Inventory_Optimization.png) |
+| Page | Business purpose | HTML dashboard | Streamlit dashboard |
+|---|---|---|---|
+| Executive Overview | Monitor overall advertising KPIs, trends and advertiser performance | [View](images/web_dashboard/01_Executive_Overview.png) | [View](images/01_Executive_Overview.png) |
+| Bidding Efficiency | Evaluate auction participation, win rates and bid pricing | [View](images/web_dashboard/02_Bidding_Efficiency.png) | [View](images/02_Bidding_Efficiency.png) |
+| Media Cost Efficiency | Compare media prices and engagement and acquisition costs | [View](images/web_dashboard/03_Media_Cost_Efficiency.png) | [View](images/03_Media_Cost_Efficiency.png) |
+| Inventory & Commercial | Assess domains, placements, creatives and advertiser performance | [View](images/web_dashboard/04_Inventory_Commercial.png) | [View](images/04_Inventory_Commercial.png) |
+| Targeting Performance | Explore temporal, geographic, technology and audience performance | [View](images/web_dashboard/05_Targeting_Performance.png) | [View](images/05_Targeting_Performance.png) |
+| Reach & Frequency | Evaluate distinct cookie reach, frequency and exposure efficiency | [View](images/web_dashboard/06_Reach_Frequency.png) | [View](images/06_Reach_Frequency.png) |
+| Optimization Simulator | Explore historical cost and outcome trade-offs | [View](images/web_dashboard/07_Optimization_Simulator.png) | [View](images/07_Optimization_Simulator.png) |
+| ↳ Bid Price Optimization | Evaluate historical bid reduction scenarios | [View](images/web_dashboard/07a_Bid_Price_Optimization.png) | [View](images/07a_Bid_Price_Optimization.png) |
+| ↳ Ad Exposure Optimization | Evaluate frequency caps and outcome retention | [View](images/web_dashboard/07b_Ad_Exposure_Optimization.png) | [View](images/07b_Ad_Exposure_Optimization.png) |
+| ↳ Inventory Optimization | Evaluate selective domain and creative exclusions | [View](images/web_dashboard/07c_Inventory_Optimization.png) | [View](images/07c_Inventory_Optimization.png) |
 
-The application supports interactive filtering, advertiser comparisons, dynamic KPI calculations and historical scenario evaluation. Exact reach and optimization scenarios use the full observation period and All-or-one advertiser selection.
+Both dashboard implementations support interactive filtering, advertiser comparisons, dynamic KPI calculations and historical scenario evaluation. Exact reach and optimization scenarios use the full observation period and All-or-one advertiser selection. Filter availability depends on the page and analytical grain. The main project preview shows the HTML dashboard. The table provides screenshots of both implementations.
 
 ## 3. Key Business Findings
 
@@ -76,7 +79,10 @@ flowchart TD
     C --> D["03 — Data Modeling — 15 analytical tables"]
     D --> E["04 — Business Performance Analysis — Insights & recommendations"]
     D --> F["05 — Reporting Datamart — 9 reporting tables"]
-    F --> G["06 — Dashboard Development — 7 interactive pages"]
+    F --> G["06 — Streamlit Dashboard — 7 interactive pages"]
+    F --> H["07 — Web Dashboard — 7 interactive pages"]
+    H --> I["07 — Independent Validation Phase"]
+    F --> I
 
     classDef source fill:#e2e8f0,stroke:#64748b,color:#334155
     classDef process fill:#dbeafe,stroke:#3975b5,color:#1e40af
@@ -86,10 +92,10 @@ flowchart TD
     class A source
     class B,C process
     class D,E analysis
-    class F,G reporting
+    class F,G,H,I reporting
 ```
 
-Notebook 00 orchestrates all six stages. Notebooks 04 and 05 independently consume the analytical model; Notebook 05 does not depend on exported results from Notebook 04.
+Notebook 00 orchestrates the selected stages. Notebooks 04 and 05 independently consume the analytical model. Notebooks 06 and 07 independently consume the reporting datamart; neither depends on the other. Notebook 07 includes a separate, independent validation phase that reconciles the generated web dashboard against the datamart. Validation is not required to view the prebuilt dashboard.
 
 | Stage | Implementation | Deliverable |
 |---|---|---|
@@ -100,6 +106,7 @@ Notebook 00 orchestrates all six stages. Notebooks 04 and 05 independently consu
 | 04 | [Business Performance Analysis](notebooks/04_Business_Performance_Analysis.ipynb) | Business insights and optimization scenarios |
 | 05 | [Reporting Datamart](notebooks/05_Reporting_Datamart.ipynb) | Nine reporting tables and validation manifest |
 | 06 | [Dashboard Development](notebooks/06_Dashboard_Development.ipynb) | Seven-page Streamlit application |
+| 07 | [Web Dashboard Development](notebooks/07_Web_Dashboard_Development.ipynb) | Standalone HTML dashboard, compressed analytical exports and independent analytical and browser validation |
 
 ## 5. Large-Scale Data Engineering
 
@@ -107,7 +114,7 @@ Notebook 00 orchestrates all six stages. Notebooks 04 and 05 independently consu
 - Memory-aware DuckDB SQL processing and selective materialization.
 - Cross-event consistency assessment and deduplication.
 - Evidence-based recovery of missing attributes.
-- User-agent normalization and technology classification.
+- User-agent normalization and hybrid technology classification using ua-parser and dataset-specific rules.
 - Geographic, inventory and audience standardization.
 - Integrity validation and temporary resource cleanup.
 
@@ -133,7 +140,11 @@ The reporting datamart occupies approximately 1/170 of the original uncompressed
 
 The analytical model retains detailed event-level analytical capabilities, while the reporting datamart provides a specialized, dashboard-ready representation of business metrics and optimization scenarios.
 
-Reporting implementation includes shared hourly aggregates, population-aware KPI calculations, deduplicated audience membership, exact reach at supported grains, historical scenario tables, ZSTD and SNAPPY compression, parameterized SQL and cached query results. The dashboard reads the reporting datamart directly without requiring the raw data or full analytical model at runtime.
+Reporting implementation includes shared hourly aggregates, population-aware KPI calculations, deduplicated audience membership, exact reach at supported grains, historical scenario tables, ZSTD and SNAPPY compression, parameterized SQL and cached query results. The Streamlit dashboard reads the reporting datamart directly without requiring the raw data or full analytical model at runtime.
+
+### Browser delivery optimization
+
+Notebook 07 extracts purpose-specific aggregates, dictionary-encodes JSON and applies lossless gzip compression. The 12 compressed exports and manifest occupy approximately 20.34 MiB; the complete generated release occupies 26.04 MiB before standalone documentation. Local Plotly assets, HTML, CSS and JavaScript support browser-side filtering and scenario calculations without an analytical backend. The complete release is approximately 99.87% smaller than the original uncompressed source footprint; it is a specialized reporting representation, not a lossless copy of the original event logs.
 
 ## 8. Reproducibility and Quality Assurance
 
@@ -141,65 +152,72 @@ The workflow supports independent notebook execution with appropriate upstream i
 
 ### End-to-end execution results
 
-The complete analytical pipeline was successfully executed using Python 3.12.5, from original compressed source files to the interactive Streamlit application.
+The complete analytical pipeline was successfully executed using Python 3.12.5, from original compressed source files to both interactive dashboard applications.
 
-**Final full-pipeline execution: December 14, 2026**
+**Final full-pipeline execution (01–07): December 20, 2026**
 
-| Pipeline stage | Execution time (minutes) | Counted validation checks passed |
+| Stage | Minutes | Counted checks passed |
 |---|---:|---:|
-| Data Preprocessing and Load | 22.40 | PASS |
-| Data Quality and Standardization | 87.14 | 233/233 |
-| Data Modeling | 6.04 | 437/437 |
-| Business Performance Analysis | 1.43 | 246/246 |
-| Reporting Datamart | 6.13 | 140/140 |
-| Dashboard Development | 0.50 | 186/186 |
-| **Total pipeline execution** | **123.64** | **1,242/1,242** |
+| 01 | 21.28 | PASS (separate validation summaries) |
+| 02 | 78.56 | 229/229 |
+| 03 | 5.56 | 437/437 |
+| 04 | 1.30 | 246/246 |
+| 05 | 5.26 | 140/140 |
+| 06 | 0.44 | 186/186 |
+| 07 | 10.06 | 36/36 aggregate; 12/12 compression; 74/74 independent |
+| **Total** | **122.46** | **1,360/1,360** |
 
-The complete workflow was executed in approximately 2 hours and 4 minutes, with all six implementation stages completed successfully.
+All seven stages completed in 7,347.65 seconds (2 hours, 2 minutes, 28 seconds). The counted total includes 1,238 numbered overall checks from stages 02–06 and 122 checks from stage 07. It excludes stage 01's separate summaries and stage 04's 11-component rollup to avoid mixing counting conventions. The count represents executed checks, not unique requirements. Rounded stage times may not sum exactly to the total.
 
-All 1,242 counted validation checks passed. Notebook 01 also passed its overall validation stages, although individual check counts were not included in the final orchestration summary.
+Notebook 07 independently reconciled 3,726,093 analytical export records and checked representative filters, rendered KPIs, selected chart data, optimization scenarios and all seven pages at three desktop viewport sizes. The final run retained 32 QA screenshots locally. The optional Node.js syntax check was skipped because Node.js was unavailable; Chromium validation passed. Hosted functionality remains to be verified.
 
-See the [pipeline execution summary](docs/00_Run_Pipeline_README.md) for validation counting methodology. Runtime is environment-dependent.
+See the [pipeline execution summary](docs/00_Run_Pipeline_README.md) and [web dashboard documentation](docs/07_Web_Dashboard_Development_README.md) for historical benchmarks, counting methodology and coverage limitations. Runtime is environment-dependent.
 
 ## 9. Getting Started — Three Ways to Explore the Project
 
-| | Explore Screenshots | Run the Dashboard Locally | Reproduce the Pipeline |
+| | Explore online | Run the prebuilt web dashboard locally | Reproduce the pipeline |
 |---|---|---|---|
-| Intended audience | Recruiters and business stakeholders | Analysts and technical reviewers | Analysts and data engineers |
-| Installation required | No | Yes | Yes |
-| Required data | None | Generated reporting datamart | Original source dataset |
-| Main deliverable | Dashboard previews | Interactive Streamlit dashboard | Complete analytical workflow |
+| Installation required | No | Python 3 for local HTTP serving | Python and project dependencies |
+| Required data | None separately | Complete web dashboard folder | Original source dataset |
+| Main deliverable | Browser dashboard or screenshots | Interactive HTML dashboard | Complete analytical workflow |
 
-### Option A — Explore the dashboard screenshots
+### Option A — Explore online
 
-Review the seven dashboard pages and optimization simulator screenshots in [Section 2](#2-interactive-dashboard).
+Review the screenshots in [Section 2](#2-interactive-dashboard). A public interactive link will be added after deployment and hosted verification.
 
-No installation or dataset download is required. A publicly hosted interactive application is not currently available.
+### Option B — Run the prebuilt web dashboard locally
 
-### Option B — Run the interactive dashboard locally
-
-Generate the reporting datamart and validation manifest using the analytical pipeline described in Option C.
-
-Once these files are available, run the following commands from the project root using Python 3.12.5:
+Retain the complete `web_dashboard/` directory from the generated release. From the project root:
 
 ```bash
-pip install -r requirements.txt
+cd web_dashboard
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open <http://localhost:8000/> in a modern browser. Keep the terminal running and press Ctrl+C to stop the server. No additional Python packages, notebooks, raw data or reporting datamart are required. See the [standalone instructions](web_dashboard/README.md).
+
+### Option C — Reproduce the complete analytical pipeline
+
+1. Install Python 3.12.5 and dependencies using `python -m pip install -r requirements.txt`.
+2. Obtain the original iPinYou Season 2 dataset from the original provider.
+3. Place the source files in `archive/ipinyou.contest.dataset/training2nd/`.
+4. Open [00_Run_Pipeline.ipynb](notebooks/00_Run_Pipeline.ipynb) in Jupyter.
+5. Set `execution_mode = 'full'` and `RUN_WEB_VALIDATION = True` in Notebook 00 for the complete workflow.
+6. Restart the kernel and run all cells.
+7. After successful execution, launch either dashboard using the commands in this section. Notebook 00 does not keep application servers running.
+
+Notebook 07 supports independent execution with an existing reporting datamart. Set `REBUILD_DATA` and `RUN_VALIDATION` to control export regeneration and independent validation. Install Playwright and Chromium before running browser validation (`python -m pip install playwright` and `python -m playwright install chromium`). See the [Notebook 07 documentation](docs/07_Web_Dashboard_Development_README.md) and [pipeline documentation](docs/00_Run_Pipeline_README.md).
+
+#### Alternative: Streamlit dashboard
+
+With the reporting datamart and manifest available, generate the Streamlit application using Notebook 06 if needed, then run from the project root:
+
+```bash
 cd dashboard
 python -m streamlit run app.py
 ```
 
-The full pipeline does not need to be rerun for each dashboard launch.
-
-### Option C — Reproduce the complete analytical pipeline
-
-1. Install Python 3.12.5 and the project dependencies using `pip install -r requirements.txt`.
-2. Obtain the original iPinYou Season 2 dataset from the original provider.
-3. Place the source files in `archive/ipinyou.contest.dataset/training2nd/`.
-4. Open [00_Run_Pipeline.ipynb](notebooks/00_Run_Pipeline.ipynb) in Jupyter.
-5. Select the `full` execution mode.
-6. Restart the kernel and run all cells.
-
-The complete pipeline and dashboard were validated locally. Clean-environment installation and hosted deployment have not been independently verified.
+Open the local URL displayed in the terminal. Keep the terminal running and press Ctrl+C to stop the application. The full pipeline does not need to be rerun for each launch. The consolidated pipeline passed the final local end-to-end run; clean-environment installation remains unverified.
 
 ## 10. Repository Structure and Documentation
 
@@ -208,7 +226,9 @@ programmatic-advertising-analytics/
 ├── dashboard/
 ├── docs/
 ├── images/
+│   └── web_dashboard/
 ├── notebooks/
+├── web_dashboard/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -218,12 +238,14 @@ programmatic-advertising-analytics/
 |---|---|
 | `dashboard/` | Streamlit application and shared components |
 | `docs/` | Detailed technical documentation |
-| `images/` | Dashboard screenshots and branding logo |
-| `notebooks/` | Seven reproducible implementation notebooks |
+| `images/` | Streamlit screenshots and branding logo |
+| `images/web_dashboard/` | HTML dashboard screenshots |
+| `notebooks/` | Eight reproducible notebooks, including orchestration and validation |
+| `web_dashboard/` | Standalone browser application and purpose-specific compressed analytical exports |
 
 Raw source data, intermediate datasets, the reporting datamart, temporary files, local credentials and previous project versions are excluded from the public repository.
 
-The reporting datamart is generated locally through the reproducible analytical pipeline and is not distributed with the repository.
+The reporting datamart is generated locally and is not distributed. The standalone web dashboard uses separate derived analytical aggregates without direct user identifiers in the reviewed export schemas. Browser-delivered data is retrievable by visitors.
 
 ### Stage documentation
 
@@ -234,6 +256,9 @@ The reporting datamart is generated locally through the reproducible analytical 
 - [04 Business Performance Analysis](docs/04_Business_Performance_Analysis_README.md)
 - [05 Reporting Datamart](docs/05_Reporting_Datamart_README.md)
 - [06 Dashboard Development](docs/06_Dashboard_Development_README.md)
+- [07 Web Dashboard Development](docs/07_Web_Dashboard_Development_README.md)
+- [Development Standards](docs/DEVELOPMENT_STANDARDS.md)
+- [Web Dashboard Development and Validation Standards](docs/WEB_DASHBOARD_DEVELOPMENT_STANDARDS.md)
 
 ## 11. Data Source and Attribution
 
@@ -243,7 +268,7 @@ The analysis focuses on the Season 2 training dataset, covering June 6–12, 201
 
 The project extends the original research dataset through large-scale data engineering, dimensional modeling, business performance analysis, interactive visualization and historical optimization scenario evaluation.
 
-All rights to the original dataset remain with the respective rights holders. Neither the original event-level datasets nor the derived analytical and reporting datasets are distributed through this repository.
+All rights to the original dataset remain with the respective rights holders. The original event-level datasets, intermediate analytical datasets and full reporting datamart are excluded from the public repository. The dashboard presents derived analytical aggregates, visualizations and historical optimization scenarios. The source website specifies non-commercial use; its brief terms do not expressly address redistribution of derived aggregates.
 
 The repository provides the analytical implementation, documentation and reproducible workflow required to generate these datasets from the original source data.
 
@@ -265,6 +290,12 @@ The project is intended for educational and professional portfolio purposes and 
 - Historical scenario evaluation does not simulate future auctions, budget reallocation or replacement inventory.
 
 The findings support further investigation and controlled testing rather than guaranteed future savings.
+
+## 13. Development and AI Collaboration
+
+This project was developed in collaboration with ChatGPT, combining human-led analytical design, business expertise, and decision-making with AI-assisted code development, optimization, testing, and documentation.
+
+The project demonstrates how human expertise and generative AI can work together to develop a comprehensive, reproducible analytical solution.
 
 ## Research References
 
