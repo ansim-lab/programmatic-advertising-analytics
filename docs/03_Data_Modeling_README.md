@@ -1,6 +1,6 @@
 # 03 — Data Modeling
 
-**Final full-pipeline run (December 14, 2026):** 6.04 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
+**Final full-pipeline run (December 20, 2026):** 5.56 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
 
 Part of **Programmatic Advertising Analytics & Optimization**.
 
@@ -151,4 +151,4 @@ File size and modification timestamps provide lightweight change detection, not 
 | Earlier recorded notebook runtime | 4.89 minutes |
 | Persisted model validation and cleanup | PASS |
 
-The detailed timings above reflect the saved December 8, 2026 execution. The subsequent full pipeline run completed successfully on December 14, including downstream manifest integration. Runtime and storage depend on the execution environment.
+The detailed timings above reflect the saved December 8, 2026 execution. Subsequent full pipeline runs completed successfully on December 14 and December 20, including downstream manifest integration. Runtime and storage depend on the execution environment.

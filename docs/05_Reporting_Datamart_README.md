@@ -1,12 +1,12 @@
 # Programmatic Advertising Analytics & Optimization
 
-**Final full-pipeline run (December 14, 2026):** 6.13 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
+**Final full-pipeline run (December 20, 2026):** 5.26 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
 
 ## Notebook 05 — Reporting Datamart
 
 ### 1. Objective
 
-Construct, validate and export a compact reporting datamart for the seven-page Streamlit dashboard. The reporting layer preserves analytical flexibility while avoiding runtime access to the full event-level analytical model.
+Construct, validate and export a compact reporting datamart for the separate seven-page Streamlit and web dashboards. The reporting layer preserves analytical flexibility while avoiding runtime access to the full event-level analytical model.
 
 The design supports joint dimensional filtering, weighted price analysis, audience membership, exact reach and historical optimization scenarios. Notebook 04 supplies established business methodologies; it is not a runtime dependency.
 
@@ -26,9 +26,10 @@ flowchart TD
     G --> H
     H --> I[9 Parquet tables and validation manifest]
     I --> J[06 — Streamlit Dashboard]
+    I --> K[07 — Web Dashboard and Independent Validation]
 ```
 
-The source is the validated `analytical_model/` directory and its validation manifest. The observation period is June 6–12, 2013. Reporting outputs are independently consumable by Notebook 06 without a shared kernel.
+The source is the validated `analytical_model/` directory and its validation manifest. The observation period is June 6–12, 2013. Reporting outputs are independently consumable by Notebooks 06 and 07 without a shared kernel.
 
 ### 3. Reporting data model
 
@@ -183,7 +184,7 @@ reporting_datamart/
 
 The previous reporting validation manifest is invalidated before a new export to prevent an outdated manifest from representing a partially regenerated reporting datamart as valid.
 
-The manifest records the contract version, table schemas, counts, file sizes, timestamps, compression and sorting configuration, monetary conventions, validation status and dashboard dependencies. Run Notebook 06 using these persisted outputs in a separate kernel.
+The manifest records the contract version, table schemas, counts, file sizes, timestamps, compression and sorting configuration, monetary conventions, validation status and dashboard dependencies. Run Notebooks 06 and 07 independently using these persisted outputs in separate kernels. Notebook 07 generates purpose-specific compressed browser exports and supports independent validation.
 
 ### 10. Interpretation and limitations
 

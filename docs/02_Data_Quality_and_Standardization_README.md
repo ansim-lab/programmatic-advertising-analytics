@@ -1,5 +1,7 @@
 # Notebook 02 — Data Quality and Standardization
 
+**Final full-pipeline run (December 20, 2026):** 78.56 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
+
 ## 1. Objective
 
 Prepare iPinYou programmatic advertising event data for dimensional modeling through evidence-based data quality assessment, event consolidation, attribute recovery and analytical standardization.
@@ -91,6 +93,8 @@ The notebook uses DuckDB for memory-efficient processing of more than 65 million
 | Output format | Parquet with Snappy compression |
 | Portability | Dynamic project directory detection |
 | Validation | Reusable validation functions and stable validation group identifiers |
+| Technology parser | `ua-parser` with targeted classification rules |
+| Documentation | Current-run Markdown tables generated from computed assessments |
 
 Selective materialization supports repeated assessments without unnecessary recomputation. Original processed datasets remain unchanged.
 
@@ -400,7 +404,20 @@ A shared user agent lookup was developed using a hybrid classification methodolo
 - Browser family.
 - Client type.
 
-Classifications are inferred from standardized user agent strings and should not be interpreted as independently verified device characteristics.
+The hybrid implementation parses each distinct cleaned original-case user agent variant using `ua_parser.parse`, then applies regional browser overrides, client signatures, embedded iOS rules, Android desktop contradiction corrections and conservative fallback rules. Results are reconciled at the normalized user agent key level. Conflicting known variant labels remain unresolved rather than being selected arbitrarily.
+
+The recorded execution classified 1,047,666 original-case variants representing 963,716 normalized keys.
+
+| Dataset | Device Type | Browser Family | Client Type |
+|---|---:|---:|---:|
+| Bids | 99.86% | 98.32% | 99.23% |
+| Impressions | 99.88% | 97.70% | 99.44% |
+| Clicks | 99.25% | 95.17% | 99.04% |
+| Conversions | 97.77% | 93.56% | 97.77% |
+
+Variant disagreement affected 335 device-type keys, 122 browser-family keys and 148 client-type keys. These counts are attribute-specific and may overlap.
+
+Classifications are inferred from standardized user agent strings and should not be interpreted as independently verified device characteristics. Coverage measures classification availability, not classification accuracy.
 
 ### 6.2 Geography Standardization
 
@@ -519,7 +536,7 @@ Reference records represent lookup entries and profile-to-tag relationships, not
 
 ### 8.3 Final Pipeline Execution
 
-**Execution date:** December 14, 2026
+**Execution results:** Latest supplied executed notebook (execution date not established).
 
 | Metric | Final Result |
 |---|---:|
@@ -529,13 +546,15 @@ Reference records represent lookup entries and profile-to-tag relationships, not
 | Event records | 65,489,006 |
 | Reference records | 6,371,430 |
 | Total exported records | 71,860,436 |
-| Combined storage | 3.1304 GiB |
-| Stage wall-clock runtime | 87.14 minutes |
+| Combined storage | 3.1292 GiB |
+| Notebook processing runtime | 86.71 minutes |
+| Validation checks passed | 229/229 |
+| Validation groups not executed | 0 |
 | Final assessment | PASS |
 | Export validation | PASS |
 | Resource cleanup | PASS |
 
-See the [pipeline execution summary](00_Run_Pipeline_README.md) for full orchestration results.
+See the [pipeline execution summary](00_Run_Pipeline_README.md) for the final December 20 orchestration results. The detailed results above represent a separate standalone execution.
 
 Detailed investigation statistics in this document summarize development evidence. Current notebook outputs remain authoritative for execution-specific results, particularly audience compatibility and reference populations.
 
@@ -576,4 +595,8 @@ The next stage establishes:
 
 No repetition of the data recovery and standardization procedures is required.
 
-**Notebook Status: Complete — All final validation checks passed.**
+**Notebook Status: Complete — All 229 recorded validation checks passed.**
+
+## 11. Development and AI Collaboration
+
+Developed in collaboration with ChatGPT, combining human-led analytical design and business decision-making with AI-assisted implementation, optimization, validation and documentation.

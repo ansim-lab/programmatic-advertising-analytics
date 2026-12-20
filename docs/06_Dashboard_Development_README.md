@@ -1,6 +1,6 @@
 # Programmatic Advertising Analytics & Optimization
 
-**Final full-pipeline run (December 14, 2026):** 0.50 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
+**Final full-pipeline run (December 20, 2026):** 0.44 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
 
 ## Notebook 06 — Dashboard Development
 
@@ -153,7 +153,7 @@ The bid percentage uses incremental savings of USD 100.24 relative to the price-
 
 ### 7. Notebook execution and validation
 
-The supplied executed Version 77 notebook records sequential execution counts 1–22, no error outputs, and 17 counted validation stages passing all 186 recorded checks. The reporting manifest also records PASS separately.
+The earlier executed Version 77 notebook records sequential execution counts 1–22, no error outputs, and 17 counted validation stages passing all 186 recorded checks. The reporting manifest also records PASS separately.
 
 | Validation stage | Passed / total |
 |---|---:|
@@ -215,6 +215,6 @@ Open <http://localhost:8501> or the local URL printed by Streamlit. Keep the ter
 - User identifiers are reach proxies; sparse conversion populations require caution.
 - Validate pricing conventions, advertiser objectives and outcome tracking before operational use.
 - The local seven-page application is implemented and the supplied notebook execution completed successfully. Public deployment is not established by these outputs.
-- Remaining release work includes full browser regression testing, additional page-level reconciliation, cold and cached query benchmarking, completing the styling refactor, and checking dataset licensing and hosting resource requirements.
+- Further browser regression testing, page-level reconciliation, query benchmarking and styling refinements are optional future enhancements for the Streamlit implementation. The static web dashboard is the separate portfolio delivery implementation described in Notebook 07.
 
 The README documents the supplied executed notebook; it does not claim an independent rerun or public deployment.

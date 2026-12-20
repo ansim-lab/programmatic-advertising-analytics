@@ -1,6 +1,6 @@
 # Programmatic Advertising Analytics & Optimization
 
-**Final full-pipeline run (December 14, 2026):** 22.40 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
+**Final full-pipeline run (December 20, 2026):** 21.28 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
 
 ## 01 Data Preprocessing and Load
 

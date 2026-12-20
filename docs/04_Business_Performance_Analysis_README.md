@@ -1,6 +1,6 @@
 # 04 — Business Performance Analysis
 
-**Final full-pipeline run (December 14, 2026):** 1.43 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
+**Final full-pipeline run (December 20, 2026):** 1.30 minutes wall-clock for this stage; completed successfully. See [pipeline execution summary](00_Run_Pipeline_README.md). Detailed historical timings below are retained as earlier execution evidence, not substituted for the final orchestration timings.
 
 Part of **Programmatic Advertising Analytics & Optimization**.
 
@@ -41,7 +41,8 @@ flowchart TD
     S --> R[Business insights and strategic recommendations]
     R -. Methodology .-> D[05 Reporting datamart]
     M --> D
-    D --> F[06 Dashboard development]
+    D --> G[06 Streamlit dashboard]
+    D --> H[07 Web dashboard and independent validation]
 ```
 
 ## Implementation workflow
@@ -182,4 +183,4 @@ The elapsed time is from the earlier reported notebook run and includes any paus
 
 Results, analytical tables, visualizations and business recommendations remain in the notebook. The source analytical model and its validation manifest are preserved; no analytical marts, new manifests or reporting metadata files are exported by Notebook 04.
 
-Notebook 05 constructs and validates persistent reporting datasets from the validated analytical model, using the established KPI definitions and business methodologies. Notebook 06 generates the interactive Streamlit dashboard from those reporting datasets. Notebook 04 outputs are not a runtime dependency. See [reporting datamart](05_Reporting_Datamart_README.md) and [dashboard development](06_Dashboard_Development_README.md).
+Notebook 05 constructs and validates persistent reporting datasets from the validated analytical model, using the established KPI definitions and business methodologies. Notebooks 06 and 07 independently generate the Streamlit and web dashboards from those reporting datasets. Notebook 07 also includes independent web dashboard validation. Notebook 04 outputs are not a runtime dependency. See [reporting datamart](05_Reporting_Datamart_README.md) and [dashboard development](06_Dashboard_Development_README.md).
