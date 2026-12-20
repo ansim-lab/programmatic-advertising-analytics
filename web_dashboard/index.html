@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <!-- Metadata, shared stylesheet and local chart/application scripts. -->
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Programmatic Advertising Analytics &amp; Optimization
+  </title>
+  <link href="assets/dashboard.css" rel="stylesheet"/>
+  <script defer="" src="assets/plotly.min.js">
+  </script>
+  <script defer="" src="assets/dashboard.js">
+  </script>
+ </head>
+ <body>
+  <div class="layout">
+   <!-- Sidebar: branding, navigation and filter controls. -->
+   <aside>
+    <img alt="Ansim" class="brand-logo" src="assets/ansim.png"/>
+    <div class="brand-info">
+     <strong>
+      Programmatic Advertising Analytics &amp; Optimization
+     </strong>
+     <br/>
+     Advertising performance, media cost efficiency and historical optimization.
+     <br/>
+     <strong>
+      Data source:
+     </strong>
+     iPinYou RTB Dataset
+     <br/>
+     <span id="source-dates">
+     </span>
+     <br/>
+     <span id="source-counts">
+     </span>
+    </div>
+    <hr/>
+    <!-- Navigation is populated by JavaScript from the page manifest. -->
+    <nav id="nav">
+    </nav>
+    <hr/>
+    <h3>
+     Dashboard Filters
+    </h3>
+    <button id="reset" style="width:100%">
+     Reset All Filters
+    </button>
+    <!-- Page-specific controls are generated dynamically. -->
+    <div id="filters">
+    </div>
+    <button class="primary" id="apply">
+     Apply Filters
+    </button>
+    <div id="outcome-controls"></div>
+    <p class="notice" id="scope">
+    </p>
+   </aside>
+   <!-- Main area: active page heading, status and dynamic content. -->
+   <main>
+    <h1>
+     Programmatic Advertising Analytics &amp; Optimization
+    </h1>
+    <h2 id="title">
+    </h2>
+    <p id="subtitle">
+    </p>
+    <div class="accent">
+    </div>
+    <p id="status" role="status">
+    </p>
+    <div id="content">
+    </div>
+   </main>
+  </div>
+ </body>
+</html>

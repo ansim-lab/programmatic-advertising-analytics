@@ -1,0 +1,347 @@
+
+/* Base typography and sizing shared by all pages. */
+* { box-sizing: border-box; }
+body {
+    margin: 0; font: 14px "Segoe UI", Arial, sans-serif;
+    color: #1F2937; background: #fff;
+}
+
+/* ------------------------------------------------------------
+   Page grid and sidebar sizing
+   ------------------------------------------------------------ */
+.layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    min-height: 100vh;
+}
+aside {
+    background: #F5F6FA;
+    padding: 19px 18px;
+    border-right: 1px solid #E2E8F0;
+}
+main {
+    min-width: 0;
+    padding: 42px clamp(20px, 3vw, 56px);
+}
+h1 {
+    color: #6366F1;
+    font-size: clamp(23px, 2.1vw, 36px);
+    margin: 0 0 20px;
+}
+h2 {
+    font-size: 23px;
+    margin: 24px 0 10px;
+    font-weight: 650;
+}
+#title {
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+h3 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+p, small {
+    color: #64748B;
+    line-height: 1.5;
+}
+#subtitle {
+    font-size: 12px;
+    margin: 0 0 20px;
+}
+
+/* ------------------------------------------------------------
+   Branding
+   ------------------------------------------------------------ */
+.brand-logo {
+    width: 74px;
+    display: block;
+    margin-bottom: 11px;
+}
+.brand-info {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #475569;
+}
+.brand-info strong { color: #1F2937; }
+hr {
+    border: 0;
+    border-top: 1px solid #D8DCE4;
+    margin: 16px 0;
+}
+
+/* ------------------------------------------------------------
+   Navigation and filter controls
+   ------------------------------------------------------------ */
+nav button {
+    display: block;
+    text-align: left;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 9px 8px;
+    font-weight: 600;
+    font-size: 13px;
+}
+nav button.active {
+    background: #E2E8F0;
+    color: #1F2937;
+}
+button, select, input {
+    font: inherit;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 8px;
+    color: inherit;
+    background: white;
+    max-width: 100%;
+}
+button { cursor: pointer; }
+button.primary {
+    background: #6366F1;
+    color: white;
+    width: 100%;
+    border: 0;
+}
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #6366F1; }
+label {
+    display: block;
+    margin: 7px 0 4px;
+    font-weight: 500;
+}
+select, aside input { width: 100%; }
+select[multiple] { display: none; }
+
+/* ------------------------------------------------------------
+   Custom multi-select dropdown
+   ------------------------------------------------------------ */
+.multi {
+    position: relative;
+    margin: 4px 0 8px;
+}
+.multi summary {
+    background: white;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 7px;
+    overflow-wrap: anywhere;
+}
+.multi-options {
+    background: white;
+    padding: 7px;
+    max-height: 240px;
+    overflow: auto;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+}
+.multi-options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.multi-options input[type=checkbox] {
+    width: auto;
+    flex-shrink: 0;
+}
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    background: #6366F1;
+    color: white;
+    padding: 3px 6px;
+    border: 0;
+    margin: 2px;
+    font-size: 11px;
+}
+.tag span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.tag span:last-child { flex-shrink: 0; }
+.filterbox {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 10px;
+}
+.filterbox summary { font-size: 13px; }
+.accent {
+    height: 2px;
+    background: #6366F1;
+    margin-bottom: 10px;
+}
+
+/* ------------------------------------------------------------
+   KPI panels and cards
+   ------------------------------------------------------------ */
+.executive-panels {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 10px;
+}
+.panel {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+}
+.executive-panels .panel { margin: 0; }
+.panel h3 { color: var(--accent); }
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(var(--count, 4), minmax(0, 1fr));
+    gap: 9px;
+}
+.card {
+    min-width: 0;
+    padding: 12px;
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100px;
+}
+.card label {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 7px;
+    min-height: 2.5em;
+}
+.value {
+    font-size: clamp(17px, 1.6vw, 27px);
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.card small {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* ------------------------------------------------------------
+   Chart grids and shared controls
+   ------------------------------------------------------------ */
+.charts, .selector-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* ------------------------------------------------------------
+   Reach and frequency layout
+   ------------------------------------------------------------ */
+.reach-middle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-bottom: 0;
+}
+.reach-middle h4 {
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.reach-middle .control { margin: 0 0 4px; }
+@media (max-width: 900px) {
+    .reach-middle { grid-template-columns: 1fr; }
+
+}
+/* Chart headers occupy only their natural content height. */
+.chart-heading { font-size:14px; line-height:1.45; margin:0 0 6px; }
+.charts { align-items:start; }
+.controlled-chart > .control, .exchange-controlled-chart > .selector-row {
+    margin:0 0 6px;
+}
+.reach-middle h4 { margin:0 0 6px; line-height:1.45; }
+.chart-plot { width:100%; min-width:0; }
+.chart-plot .gtitle { visibility:hidden; }
+.chart {
+    min-width: 0;
+    width: 100%;
+}
+.wide { grid-column: 1 / -1; }
+.control { margin: 8px 0 14px; }
+
+/* ------------------------------------------------------------
+   Trend controls and legend
+   ------------------------------------------------------------ */
+.trend-section { margin-top: 28px; }
+.trend-section h2 { margin: 0 0 8px; }
+.trend-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.trend-controls .control {
+    min-width: 0;
+    margin: 0;
+}
+.trend-controls label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.trend-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: center;
+}
+.trend-legend span {
+    white-space: nowrap;
+    font-size: 13px;
+}
+.trend-plot { min-width: 0; }
+
+/* ------------------------------------------------------------
+   Explanatory notices and tables
+   ------------------------------------------------------------ */
+.scope-notice {
+    background: #EDF4FC;
+    color: #3565A8;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+.notice {
+    color: #64748B;
+    font-size: 12px;
+    margin: 8px 0 14px;
+}
+#status:empty { display: none; }
+details { margin: 9px 0; }
+summary { cursor: pointer; }
+.measurement {
+    border: 1px solid #E2E8F0;
+    padding: 12px;
+    border-radius: 6px;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+td, th {
+    padding: 8px;
+    border-bottom: 1px solid #E2E8F0;
+    text-align: left;
+}
+
+/* ------------------------------------------------------------
+   Responsive layout for smaller screens
+   ------------------------------------------------------------ */
+@media (max-width: 1250px) {
+    .executive-panels { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
+}
+@media (max-width: 850px) {
+    .layout { display: block; }
+    .charts, .selector-row, .trend-controls { grid-template-columns: 1fr; }
+    main { padding: 24px 16px; }
+}
