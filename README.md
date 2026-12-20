@@ -2,6 +2,10 @@
 
 *From large-scale auction data to actionable advertising intelligence*
 
+**[Launch Interactive Web Dashboard](https://ansim-lab.github.io/programmatic-advertising-analytics/web_dashboard/)**
+
+Explore all seven dashboard pages, interactive filters, and advertising optimization scenarios directly in your browser. No installation required.
+
 An end-to-end analytics project combining large-scale data engineering, dimensional modeling, business performance analysis and interactive decision support to identify opportunities for improving bidding efficiency, media cost effectiveness and advertising outcomes.
 
 **Technologies:** Python · DuckDB SQL · Pandas · NumPy · PyArrow · Parquet · Jupyter · Streamlit · Plotly · HTML · CSS · JavaScript · Playwright
