@@ -1092,8 +1092,19 @@ async function bidding(p) {
             ('Bids: %{customdata[0]:,.0f}<br>Impressions: ' +
             '%{customdata[1]:,.0f}<extra></extra>')
     }], {
-                ...compact,
-                margin: {
+        ...compact,
+        annotations: [{
+            text: 'Bubble size and labels represent impressions',
+            xref: 'paper',
+            yref: 'paper',
+            x: 0,
+            y: 1.16,
+            xshift: -50,
+            xanchor: 'left',
+            showarrow: false,
+            font: { size: 12, color: '#64748b' }
+        }],
+        margin: {
             ...compact.margin,
             l: 65,
             r: 25
