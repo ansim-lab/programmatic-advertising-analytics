@@ -107,7 +107,11 @@ Open the local URL displayed in the terminal. Keep the terminal running and pres
 
 ### Launch the prebuilt web dashboard
 
-Open the hosted dashboard link once published, or run the following from the project root:
+**[Launch Interactive Web Dashboard](https://ansim-lab.github.io/programmatic-advertising-analytics/web_dashboard/)**
+
+The published web dashboard is accessible directly through GitHub Pages without local installation or pipeline execution.
+
+Alternatively, to launch the prebuilt web dashboard locally, run the following from the project root:
 
 ```bash
 cd web_dashboard
@@ -118,7 +122,7 @@ Open <http://localhost:8000/> in a modern browser. Keep the terminal running; pr
 
 ## Execution evidence and limitations
 
-The December 20 full run verifies consolidated orchestration in the existing local environment. Clean-environment installation and hosted functionality remain unverified. Notebook 07 has passed independent validation in standalone full-build and reuse runs (74/74 each). Install Playwright and Chromium before selecting validation modes; see the Notebook 07 README. The runner disables automatic browser opening for Notebook 07 during orchestration; the preview server ends with its child kernel. Review child error outputs for local paths before publishing. File presence checks do not replace analytical validation. The original dataset and intermediate data layers are kept local; the portfolio web dashboard uses derived analytical aggregates.
+The December 20 full run verifies consolidated orchestration in the existing local environment. Clean-environment installation remains unverified. The standalone web dashboard has been successfully published on GitHub Pages, and manual post-deployment functionality checks passed across all seven analytical pages, including chart rendering, interactive filters, reset functionality, navigation, and the Optimization Simulator. Notebook 07 has passed independent validation in standalone full-build and reuse runs (74/74 each). Install Playwright and Chromium before selecting validation modes; see the Notebook 07 README. The runner disables automatic browser opening for Notebook 07 during orchestration; the preview server ends with its child kernel. Review child error outputs for local paths before publishing. File presence checks do not replace analytical validation. The original dataset and intermediate data layers are kept local; the portfolio web dashboard uses derived analytical aggregates.
 
 ## Development and AI Collaboration
 
