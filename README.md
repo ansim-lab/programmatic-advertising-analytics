@@ -173,7 +173,7 @@ The complete analytical pipeline was successfully executed using Python 3.12.5, 
 
 All seven stages completed in 7,347.65 seconds (2 hours, 2 minutes, 28 seconds). The counted total includes 1,238 numbered overall checks from stages 02–06 and 122 checks from stage 07. It excludes stage 01's separate summaries and stage 04's 11-component rollup to avoid mixing counting conventions. The count represents executed checks, not unique requirements. Rounded stage times may not sum exactly to the total.
 
-Notebook 07 independently reconciled 3,726,093 analytical export records and checked representative filters, rendered KPIs, selected chart data, optimization scenarios and all seven pages at three desktop viewport sizes. The final run retained 32 QA screenshots locally. The optional Node.js syntax check was skipped because Node.js was unavailable; Chromium validation passed. Hosted functionality remains to be verified.
+Notebook 07 independently reconciled 3,726,093 analytical export records and checked representative filters, rendered KPIs, selected chart data, optimization scenarios and all seven pages at three desktop viewport sizes. The final run retained 32 QA screenshots locally. The optional Node.js syntax check was skipped because Node.js was unavailable; Chromium validation passed. The standalone web dashboard has been successfully published on GitHub Pages. Manual post-deployment functionality checks passed across all seven analytical pages, including chart rendering, interactive filters, reset functionality, navigation, and the Optimization Simulator.
 
 See the [pipeline execution summary](docs/00_Run_Pipeline_README.md) and [web dashboard documentation](docs/07_Web_Dashboard_Development_README.md) for historical benchmarks, counting methodology and coverage limitations. Runtime is environment-dependent.
 
@@ -187,7 +187,8 @@ See the [pipeline execution summary](docs/00_Run_Pipeline_README.md) and [web da
 
 ### Option A — Explore online
 
-Review the screenshots in [Section 2](#2-interactive-dashboard). A public interactive link will be added after deployment and hosted verification.
+Review the screenshots in [Section 2](#2-interactive-dashboard). **[Launch Interactive Web Dashboard](https://ansim-lab.github.io/programmatic-advertising-analytics/web_dashboard/)**
+.
 
 ### Option B — Run the prebuilt web dashboard locally
 
