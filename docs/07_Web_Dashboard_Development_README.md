@@ -52,7 +52,9 @@ The branding image is copied from `images/Ansim Analytics Orbit Logo.png`. The m
 
 ### 5. Execution options
 
-**View online:** Open the published dashboard link once deployment is verified. No Python, notebooks or source data are required.
+**[Launch Interactive Web Dashboard](https://ansim-lab.github.io/programmatic-advertising-analytics/web_dashboard/)**
+
+The standalone web dashboard is published on GitHub Pages and can be accessed directly in a browser without local installation, source data downloads, or notebook execution.
 
 **Run the prebuilt dashboard locally:** Download the complete `web_dashboard/` folder. From the project root, run:
 
@@ -150,7 +152,7 @@ The final orchestrated validation run retained 32 screenshots under `images/web_
 
 ### 9. Interpretation and publication limitations
 
-The 74 passing checks establish agreement within the implemented scope, not exhaustive filter, chart, browser, device or geometry coverage. The unified standards describe broader acceptance requirements; full compliance is not established by this run. The inventory simulator has independent advertiser controls; verify the selected scenario population when reviewing screenshots with different global sidebar selections. Node.js was unavailable and its optional syntax check was skipped. Chromium validation passed. The public release inventory check screens for specified direct identifiers and unintended files; it does not establish complete anonymity. Browser-delivered aggregates remain downloadable. Verify dashboard functionality on GitHub Pages after deployment. Optimization scenarios are historical sensitivity analyses, not causal estimates or guaranteed savings; operational changes require controlled testing.
+The 74 passing checks establish agreement within the implemented scope, not exhaustive filter, chart, browser, device or geometry coverage. The unified standards describe broader acceptance requirements; full compliance is not established by this run. The inventory simulator has independent advertiser controls; verify the selected scenario population when reviewing screenshots with different global sidebar selections. Node.js was unavailable and its optional syntax check was skipped. Chromium validation passed. The public release inventory check screens for specified direct identifiers and unintended files; it does not establish complete anonymity. Browser-delivered aggregates remain downloadable. The standalone web dashboard has been successfully published on GitHub Pages. Manual post-deployment functionality checks passed across all seven analytical pages, including chart rendering, interactive filters, reset functionality, navigation, and the Optimization Simulator. Optimization scenarios are historical sensitivity analyses, not causal estimates or guaranteed savings; operational changes require controlled testing.
 
 This independent, non-commercial portfolio project uses the publicly available [iPinYou Global RTB Bidding Algorithm Competition Dataset](https://contest.ipinyou.com/). The original dataset is not redistributed. The dashboard presents derived analytical aggregates, visualizations and historical optimization scenarios. All rights to the original dataset remain with their respective owners.
 
