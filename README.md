@@ -10,7 +10,7 @@ An end-to-end analytics project combining large-scale data engineering, dimensio
 
 **Technologies:** Python · DuckDB SQL · Pandas · NumPy · PyArrow · Parquet · Jupyter · Streamlit · Plotly · HTML · CSS · JavaScript · Playwright
 
-**Interactive dashboards:** Seven analytical pages delivered through a standalone browser application and a separate Streamlit implementation. Explore the [web dashboard instructions](web_dashboard/README.md), screenshots and reproducible workflow below. A hosted dashboard link will be added after deployment and a functionality check.
+**Interactive dashboards:** Seven analytical pages delivered through a standalone browser application and a separate Streamlit implementation. Explore the [web dashboard instructions](web_dashboard/README.md), screenshots and reproducible workflow below. 
 
 ![HTML dashboard — Executive Overview](images/web_dashboard/01_Executive_Overview.png)
 
