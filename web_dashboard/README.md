@@ -4,7 +4,11 @@ An interactive, browser-based dashboard for exploring historical programmatic ad
 
 ## 1. View the dashboard
 
-Open the live dashboard link in the main project README once the GitHub Pages release is available. No installation, source dataset, database or notebook execution is required.
+**[Launch Interactive Web Dashboard](https://ansim-lab.github.io/programmatic-advertising-analytics/web_dashboard/)**
+
+The standalone web dashboard is published on GitHub Pages. Explore all seven interactive analytical pages, filters, and historical optimization scenarios directly in your browser.
+
+No installation, source dataset, database, or notebook execution is required.
 
 ## 2. Run locally
 
