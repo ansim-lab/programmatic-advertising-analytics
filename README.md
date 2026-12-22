@@ -76,28 +76,7 @@ These historical scenarios are not causal forecasts. Savings across approaches a
 
 ## 4. Technical Architecture
 
-```mermaid
-flowchart TD
-    A["Raw Source Data — 31 source files"] --> B["01 — Data Preprocessing & Load — 7 processed datasets"]
-    B --> C["02 — Quality & Standardization — 10 standardized datasets"]
-    C --> D["03 — Data Modeling — 15 analytical tables"]
-    D --> E["04 — Business Performance Analysis — Insights & recommendations"]
-    D --> F["05 — Reporting Datamart — 9 reporting tables"]
-    F --> G["06 — Streamlit Dashboard — 7 interactive pages"]
-    F --> H["07 — Web Dashboard — 7 interactive pages"]
-    H --> I["07 — Independent Validation Phase"]
-    F --> I
-
-    classDef source fill:#e2e8f0,stroke:#64748b,color:#334155
-    classDef process fill:#dbeafe,stroke:#3975b5,color:#1e40af
-    classDef analysis fill:#f3e8ff,stroke:#8063b5,color:#6b21a8
-    classDef reporting fill:#dcfce7,stroke:#25846c,color:#166534
-
-    class A source
-    class B,C process
-    class D,E analysis
-    class F,G,H,I reporting
-```
+![Programmatic Advertising Analytics Pipeline](images/programmatic_analytics_pipeline.png)
 
 Notebook 00 orchestrates the selected stages. Notebooks 04 and 05 independently consume the analytical model. Notebooks 06 and 07 independently consume the reporting datamart; neither depends on the other. Notebook 07 includes a separate, independent validation phase that reconciles the generated web dashboard against the datamart. Validation is not required to view the prebuilt dashboard.
 
